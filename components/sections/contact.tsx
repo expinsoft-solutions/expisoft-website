@@ -10,7 +10,7 @@ import { Mail, Phone, MapPin, Send, Loader2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { sendEmail } from "@/app/actions/send-email";
+// import { sendEmail } from "@/app/actions/send-email"; // Removed for static export
 import { motion } from "framer-motion";
 
 const formSchema = z.object({
@@ -34,17 +34,37 @@ export function Contact() {
     });
 
     const onSubmit = async (data: FormData) => {
-        const formData = new FormData();
-        Object.entries(data).forEach(([key, value]) => formData.append(key, value));
+        try {
+            // For static export, we'll use a simple form submission
+            // You can replace this with Formspree, Netlify Forms, or a custom backend
+            const formData = new FormData();
+            Object.entries(data).forEach(([key, value]) => formData.append(key, value));
 
-        const result = await sendEmail(null, formData);
+            // Option 1: Submit to Formspree (recommended for static sites)
+            // Replace 'your-form-id' with your actual Formspree form ID
+            // Sign up at https://formspree.io/ for free form handling
+            const response = await fetch('https://formspree.io/f/your-form-id', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            });
 
-        if (result?.success) {
-            setIsSuccess(true);
-            reset();
-            setTimeout(() => setIsSuccess(false), 5000);
-        } else {
-            alert("Something went wrong. Please try again.");
+            if (response.ok) {
+                setIsSuccess(true);
+                reset();
+                setTimeout(() => setIsSuccess(false), 5000);
+            } else {
+                throw new Error('Form submission failed');
+            }
+
+            // Option 2: Alternative - show contact info instead
+            // alert("Thanks for your message! We'll get back to you at contact@expinsoft.com");
+
+        } catch (error) {
+            console.error('Form submission error:', error);
+            alert("Something went wrong. Please try again or contact us directly at contact@expinsoft.com");
         }
     };
 
@@ -75,9 +95,9 @@ export function Contact() {
 
                     <div className="space-y-6">
                         {[
-                            { icon: Mail, label: "Email Us", value: "hello@expinsoft.com" },
-                            { icon: Phone, label: "Call Us", value: "+1 (555) 123-4567" },
-                            { icon: MapPin, label: "Visit Us", value: "123 Tech Blvd, San Francisco, CA" },
+                            { icon: Mail, label: "Email Us", value: "contact@expinsoft.com" },
+                            { icon: Phone, label: "Call Us", value: "+1 (672) 762-9305" },
+                            { icon: MapPin, label: "Visit Us", value: "1462 Moore Place, Coquitlam, BC V3B 3B9" },
                         ].map((item, index) => (
                             <motion.div
                                 key={index}
@@ -99,7 +119,7 @@ export function Contact() {
                     </div>
 
 
-                    <div className="pt-8 border-t border-border/50">
+                    {/* <div className="pt-8 border-t border-border/50">
                         <h3 className="text-lg font-semibold mb-4">Connect with us</h3>
                         <div className="flex gap-4">
                             {["Twitter", "LinkedIn", "GitHub", "Instagram"].map((social) => (
@@ -112,7 +132,7 @@ export function Contact() {
                                 </a>
                             ))}
                         </div>
-                    </div>
+                    </div> */}
                 </motion.div>
 
                 <motion.div

@@ -41,7 +41,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                 <div className="mt-16 pt-8 border-t border-border">
                     <div className="bg-muted/30 rounded-2xl p-8 text-center space-y-4">
                         <h3 className="text-2xl font-bold">Ready to transform your business?</h3>
-                        <p className="text-muted-foreground">Let's discuss how we can apply these insights to your project.</p>
+                        <p className="text-muted-foreground">Let&apos;s discuss how we can apply these insights to your project.</p>
                         <Button size="lg" asChild>
                             <Link href="/contact">Get in Touch</Link>
                         </Button>

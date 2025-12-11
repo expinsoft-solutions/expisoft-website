@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { NAV_LINKS } from "@/lib/data";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
@@ -35,11 +36,8 @@ export function Navbar() {
                         : "max-w-7xl bg-transparent"
                 )}
             >
-                <Link href="/" className="text-xl font-bold tracking-tighter flex items-center gap-2">
-                    <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-primary-foreground font-black">E</div>
-                    <span className={cn("transition-opacity duration-300", isScrolled ? "hidden md:inline" : "inline")}>
-                        EXPINSOFT
-                    </span>
+                <Link href="/" className="flex items-center gap-2">
+                    <Logo className="text-foreground" />
                 </Link>
 
                 {/* Desktop Navigation */}

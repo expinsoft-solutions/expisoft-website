@@ -74,4 +74,20 @@ export const TechIcons = {
             <path d="M12 0L24 20.76H19.2L12 8.76L4.8 20.76H0L12 0Z" fill="#E10098" />
         </svg>
     ),
+    Framer: (props: React.SVGProps<SVGSVGElement>) => (
+        <svg viewBox="0 0 24 24" fill="none" {...props}>
+            <path d="M4 0h16v8h-8zM4 12V8h8V4H4zM12 24l8-8H12v-4h8V8h-8z" fill="white" />
+        </svg>
+    ),
+    Vercel: (props: React.SVGProps<SVGSVGElement>) => (
+        <svg viewBox="0 0 24 24" fill="none" {...props}>
+            <path d="M12 1L24 22H0L12 1Z" fill="white" />
+        </svg>
+    ),
+    Supabase: (props: React.SVGProps<SVGSVGElement>) => (
+        <svg viewBox="0 0 24 24" fill="none" {...props}>
+            <path d="M12 24C5.37258 24 0 18.6274 0 12C0 5.37258 5.37258 0 12 0C18.6274 0 24 5.37258 24 12C24 18.6274 18.6274 24 12 24Z" fill="#3ECF8E" />
+            <path d="M14.64 3.6L5.64 12H11.64V20.4L20.64 12H14.64V3.6Z" fill="white" />
+        </svg>
+    ),
 };

@@ -3,9 +3,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Section } from "@/components/ui/section";
 import { MagneticButton } from "@/components/ui/magnetic-button";
-import { TextScramble } from "@/components/ui/text-scramble";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 // Globe removed for performance optimization

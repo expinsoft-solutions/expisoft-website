@@ -62,6 +62,28 @@ export const SERVICES = [
 
 export const PORTFOLIO = [
     {
+        title: "Prime Lane Motors",
+        slug: "prime-lane-motors",
+        category: "Web App",
+        description: "Premium pre-owned car dealership platform.",
+        longDescription: "A modern, high-performance website for Prime Lane Motors, featuring an inventory management system, financing calculators, and a seamless user experience for car buyers in British Columbia.",
+        image: "/images/prime-lane.png",
+        tags: ["Next.js", "Tailwind", "PostgreSQL"],
+        client: "Prime Lane Motors Group",
+        year: "2024",
+    },
+    {
+        title: "AKFinTax Advisors",
+        slug: "akfintax-advisors",
+        category: "Web App",
+        description: "Centralized client data management and reporting dashboard.",
+        longDescription: "A comprehensive internal web application for AKFinTax Advisors that centralizes client data management and enables efficient reporting for services such as sales tax, business tax, payroll, and ownerships.",
+        image: "/images/akfintax.png",
+        tags: ["React", "Typescript", "Secure Dashboard"],
+        client: "AKFinTax Advisors",
+        year: "2024",
+    },
+    {
         title: "FinTech Dashboard",
         slug: "fintech-dashboard",
         category: "Web App",

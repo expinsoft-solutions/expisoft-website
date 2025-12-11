@@ -9,7 +9,13 @@ const contactFormSchema = z.object({
     message: z.string().min(10, "Message must be at least 10 characters"),
 });
 
-export async function sendEmail(prevState: any, formData: FormData) {
+type FormState = {
+    errors?: Record<string, string[]>;
+    message?: string;
+    success?: boolean;
+};
+
+export async function sendEmail(prevState: FormState | null, formData: FormData) {
     const validatedFields = contactFormSchema.safeParse({
         firstName: formData.get("firstName"),
         lastName: formData.get("lastName"),

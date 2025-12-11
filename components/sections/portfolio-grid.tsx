@@ -4,7 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { PORTFOLIO } from "@/lib/data";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
-import { CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { CardDescription, CardTitle } from "@/components/ui/card";
 import { BentoGrid } from "@/components/ui/bento-grid";
 import Link from "next/link";
 import Image from "next/image";

@@ -10,6 +10,7 @@ const withPWA = withPWAInit({
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     images: {
+        unoptimized: true, // Required for static export
         remotePatterns: [
             {
                 protocol: "https",
@@ -19,6 +20,9 @@ const nextConfig = {
             },
         ],
     },
+    output: 'export', // Enable static export
+    trailingSlash: true, // Recommended for static hosting
+    distDir: 'out', // Output directory for static files
 };
 
 export default withPWA(nextConfig);

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/logo";
 import { NAV_LINKS } from "@/lib/data";
 
 export function Footer() {
@@ -7,8 +8,8 @@ export function Footer() {
             <div className="container mx-auto px-4 md:px-6">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
                     <div className="space-y-4">
-                        <Link href="/" className="text-xl font-bold tracking-tighter">
-                            EXPINSOFT
+                        <Link href="/" className="inline-block">
+                            <Logo showTagline={true} />
                         </Link>
                         <p className="text-sm text-muted-foreground">
                             Elevating businesses through premium digital solutions.
@@ -47,9 +48,9 @@ export function Footer() {
                     <div>
                         <h4 className="font-semibold mb-4">Connect</h4>
                         <p className="text-sm text-muted-foreground">
-                            hello@apexdigital.agency
+                            contact@expinsoft.com
                             <br />
-                            +1 (555) 123-4567
+                            +1 (672) 762-9305
                         </p>
                     </div>
                 </div>

@@ -3,22 +3,26 @@
 import { useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Sphere, MeshDistortMaterial } from "@react-three/drei";
+import * as THREE from "three";
 
 function AnimatedSphere() {
-    const ref = useRef<any>();
+    const meshRef = useRef<THREE.Mesh>(null);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const materialRef = useRef<any>(null);
 
     useFrame((state) => {
         const t = state.clock.getElapsedTime();
-        if (ref.current) {
-            ref.current.distort = 0.3 + Math.sin(t) * 0.2;
-            ref.current.rotation.x = t * 0.1;
-            ref.current.rotation.y = t * 0.1;
+        if (meshRef.current && materialRef.current) {
+            materialRef.current.distort = 0.3 + Math.sin(t) * 0.2;
+            meshRef.current.rotation.x = t * 0.1;
+            meshRef.current.rotation.y = t * 0.1;
         }
     });
 
     return (
-        <Sphere visible args={[1, 64, 64]} scale={2.2} ref={ref}>
+        <Sphere visible args={[1, 64, 64]} scale={2.2} ref={meshRef}>
             <MeshDistortMaterial
+                ref={materialRef}
                 color="#8b5cf6"
                 attach="material"
                 distort={0.4}

@@ -13,10 +13,10 @@ const STEPS = [
         title: "Project Type",
         description: "What are we building today?",
         options: [
-            { id: "web", label: "Web Application", cost: 5000 },
-            { id: "mobile", label: "Mobile App", cost: 8000 },
-            { id: "ecommerce", label: "E-commerce", cost: 6000 },
-            { id: "landing", label: "Landing Page", cost: 2000 },
+            { id: "web", label: "Web Application", cost: 2500 },
+            { id: "mobile", label: "Mobile App", cost: 4000 },
+            { id: "ecommerce", label: "E-commerce", cost: 3500 },
+            { id: "landing", label: "Landing Page", cost: 800 },
         ],
     },
     {
@@ -25,12 +25,12 @@ const STEPS = [
         description: "Select the features you need.",
         multi: true,
         options: [
-            { id: "auth", label: "User Authentication", cost: 1000 },
-            { id: "payments", label: "Payment Integration", cost: 1500 },
-            { id: "cms", label: "CMS / Admin Panel", cost: 2000 },
-            { id: "ai", label: "AI Integration", cost: 3000 },
-            { id: "analytics", label: "Analytics Dashboard", cost: 1500 },
-            { id: "chat", label: "Live Chat", cost: 1000 },
+            { id: "auth", label: "User Authentication", cost: 400 },
+            { id: "payments", label: "Payment Integration", cost: 600 },
+            { id: "cms", label: "CMS / Admin Panel", cost: 800 },
+            { id: "ai", label: "AI Integration", cost: 1200 },
+            { id: "analytics", label: "Analytics Dashboard", cost: 500 },
+            { id: "chat", label: "Live Chat", cost: 300 },
         ],
     },
     {
@@ -39,24 +39,27 @@ const STEPS = [
         description: "How fast do you need it?",
         options: [
             { id: "relaxed", label: "Relaxed (8+ weeks)", cost: 0 },
-            { id: "standard", label: "Standard (4-8 weeks)", cost: 1000 },
-            { id: "urgent", label: "Urgent (< 4 weeks)", cost: 3000 },
+            { id: "standard", label: "Standard (4-8 weeks)", cost: 500 },
+            { id: "urgent", label: "Urgent (< 4 weeks)", cost: 1000 },
         ],
     },
 ];
 
+type SelectionItem = { id: string; cost: number };
+type SelectionValue = SelectionItem | SelectionItem[];
+
 export function EstimatorWizard() {
     const [currentStep, setCurrentStep] = useState(0);
-    const [selections, setSelections] = useState<Record<string, any>>({});
+    const [selections, setSelections] = useState<Record<string, SelectionValue>>({});
     const [showResult, setShowResult] = useState(false);
 
     const handleSelect = (stepId: string, optionId: string, isMulti: boolean, cost: number) => {
         setSelections((prev) => {
             if (isMulti) {
-                const current = prev[stepId] || [];
-                const exists = current.find((item: any) => item.id === optionId);
+                const current = (prev[stepId] as SelectionItem[]) || [];
+                const exists = current.find((item: SelectionItem) => item.id === optionId);
                 if (exists) {
-                    return { ...prev, [stepId]: current.filter((item: any) => item.id !== optionId) };
+                    return { ...prev, [stepId]: current.filter((item: SelectionItem) => item.id !== optionId) };
                 }
                 return { ...prev, [stepId]: [...current, { id: optionId, cost }] };
             }
@@ -66,7 +69,7 @@ export function EstimatorWizard() {
 
     const calculateTotal = () => {
         let total = 0;
-        Object.values(selections).forEach((val: any) => {
+        Object.values(selections).forEach((val: SelectionValue) => {
             if (Array.isArray(val)) {
                 val.forEach((item) => (total += item.cost));
             } else {
@@ -97,7 +100,7 @@ export function EstimatorWizard() {
     };
 
     const step = STEPS[currentStep];
-    const isStepValid = selections[step.id] && (Array.isArray(selections[step.id]) ? selections[step.id].length > 0 : true);
+    const isStepValid = step.multi ? true : !!selections[step.id];
 
     return (
         <Card className="w-full max-w-2xl mx-auto border-primary/20 shadow-2xl bg-card/50 backdrop-blur-xl">
@@ -125,8 +128,8 @@ export function EstimatorWizard() {
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {step.options.map((option) => {
                                     const isSelected = step.multi
-                                        ? selections[step.id]?.some((item: any) => item.id === option.id)
-                                        : selections[step.id]?.id === option.id;
+                                        ? (selections[step.id] as SelectionItem[])?.some((item: SelectionItem) => item.id === option.id)
+                                        : (selections[step.id] as SelectionItem)?.id === option.id;
 
                                     return (
                                         <div

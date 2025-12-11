@@ -3,14 +3,6 @@
 import { Section } from "@/components/ui/section";
 import { CheckCircle, Code, Users, Zap, Globe } from "lucide-react";
 import { motion } from "framer-motion";
-import { cn } from "@/lib/utils";
-
-const FEATURES = [
-    "Expert Team of Developers",
-    "Agile Development Methodology",
-    "Focus on Scalability & Performance",
-    "Transparent Communication",
-];
 
 export function About() {
     return (
@@ -46,7 +38,7 @@ export function About() {
                         transition={{ delay: 0.2 }}
                         className="text-lg md:text-xl text-muted-foreground leading-relaxed"
                     >
-                        Founded on the belief that technology should solve real problems, EXPINSOFT transforms complex challenges into elegant, scalable digital solutions. We don't just build software; we build the infrastructure for your future success.
+                        Founded on the belief that technology should solve real problems, EXPINSOFT transforms complex challenges into elegant, scalable digital solutions. We don&apos;t just build software; we build the infrastructure for your future success.
                     </motion.p>
                 </div>
 
@@ -125,7 +117,7 @@ export function About() {
                                     </div>
                                     <div>
                                         <h4 className="font-semibold text-foreground">Engineering Excellence</h4>
-                                        <p className="text-sm text-muted-foreground mt-1">We don't compromise on code quality. Every line is written for performance, security, and scalability.</p>
+                                        <p className="text-sm text-muted-foreground mt-1">We don&apos;t compromise on code quality. Every line is written for performance, security, and scalability.</p>
                                     </div>
                                 </div>
                                 <div className="flex gap-4">
@@ -156,10 +148,10 @@ export function About() {
                     <h3 className="text-3xl font-bold text-center mb-12">Our Journey</h3>
                     <div className="space-y-8">
                         {[
-                            { year: "2015", title: "The Inception", desc: "Founded in a small garage with a vision to simplify complex enterprise software." },
-                            { year: "2018", title: "Global Expansion", desc: "Opened our first international office and secured our 100th enterprise client." },
-                            { year: "2021", title: "Tech Innovation Award", desc: "Recognized as 'Top Digital Agency' for our pioneering work in AI-driven interfaces." },
-                            { year: "2024", title: "The Next Era", desc: "Doubling down on scalable infrastructure and launching our proprietary dev tools." }
+                            { year: "2025", title: "The Inception", desc: "Founded with a vision to revolutionize the digital landscape through AI-driven solutions." },
+                            { year: "2026", title: "Strategic Growth", desc: "Expanding our footprint with regional hubs and launching our proprietary enterprise suite." },
+                            { year: "2027", title: "Innovation Peak", desc: "Establishing the AI Research Lab to push the boundaries of automated development." },
+                            { year: "2028", title: "Global Standard", desc: "Setting the new industry benchmark for scalable software architecture." }
                         ].map((milestone, i) => (
                             <motion.div
                                 key={milestone.year}

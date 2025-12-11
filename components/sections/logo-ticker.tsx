@@ -10,7 +10,7 @@ const logos = [
     { name: "Tailwind", icon: TechIcons.Tailwind },
     { name: "Framer", icon: TechIcons.Framer },
     { name: "Vercel", icon: TechIcons.Vercel },
-    { name: "Node.js", icon: TechIcons.Node },
+    { name: "Node.js", icon: TechIcons.NodeJS },
     { name: "TypeScript", icon: TechIcons.TypeScript },
     { name: "Supabase", icon: TechIcons.Supabase },
 ];
