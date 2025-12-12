@@ -39,7 +39,7 @@ export function getAllPosts(): BlogPost[] {
         return {
             slug,
             content,
-            ...(data as any),
+            ...(data as Record<string, unknown>),
         } as BlogPost;
     });
 
@@ -66,9 +66,9 @@ export function getPostBySlug(slug: string): BlogPost | undefined {
         return {
             slug,
             content,
-            ...(data as any),
+            ...(data as Record<string, unknown>),
         } as BlogPost;
-    } catch (e) {
+    } catch {
         return undefined;
     }
 }

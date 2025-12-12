@@ -4,6 +4,7 @@ import { Section } from "@/components/ui/section";
 import ReactMarkdown from "react-markdown";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
+import Image from "next/image";
 import { ChevronLeft, Calendar, User, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -60,10 +61,11 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                 </div>
 
                 <div className="relative aspect-video rounded-3xl overflow-hidden mb-16 border border-white/10 shadow-2xl">
-                    <img
+                    <Image
                         src={post.image}
                         alt={post.title}
-                        className="w-full h-full object-cover"
+                        fill
+                        className="object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
                 </div>

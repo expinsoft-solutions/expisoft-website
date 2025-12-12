@@ -2,7 +2,7 @@
 
 import { Section } from "@/components/ui/section";
 import { HOMEPAGE_PROCESS } from "@/lib/data";
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { useRef } from "react";
 import { cn } from "@/lib/utils";
 

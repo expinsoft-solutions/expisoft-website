@@ -3,6 +3,7 @@
 import { Section } from "@/components/ui/section";
 import { CheckCircle, Code, Users, Zap, Globe } from "lucide-react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 export function About() {
     return (
@@ -168,10 +169,11 @@ export function About() {
                             >
                                 <div className="relative overflow-hidden rounded-3xl aspect-[3/4] mb-4 border border-white/10">
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10" />
-                                    <img
+                                    <Image
                                         src={member.img}
                                         alt={member.name}
-                                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                        fill
+                                        className="object-cover transition-transform duration-700 group-hover:scale-110"
                                     />
                                     <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-20">
                                         <div className="flex gap-4 justify-center">

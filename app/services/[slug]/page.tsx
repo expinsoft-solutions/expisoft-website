@@ -79,7 +79,6 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
                                     <SpotlightCard className={`p-8 bg-card/40 backdrop-blur border-white/5 ${i % 2 === 0 ? 'md:mr-12' : 'md:ml-12'}`}>
                                         <div className="flex items-center gap-4 mb-4">
                                             <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
-                                                {/* @ts-ignore */}
                                                 <step.icon className="w-5 h-5" />
                                             </div>
                                             <div className="text-sm font-bold text-primary tracking-widest uppercase">Step 0{i + 1}</div>

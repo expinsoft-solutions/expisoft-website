@@ -3,6 +3,7 @@ import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import { Section } from "@/components/ui/section";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
+import Image from "next/image";
 import { Calendar, User } from "lucide-react";
 
 export default function BlogIndex() {
@@ -26,10 +27,11 @@ export default function BlogIndex() {
                             <Card className="h-full bg-card/50 border-white/10 overflow-hidden hover:border-primary/50 transition-colors duration-300 backdrop-blur-sm">
                                 <div className="aspect-video relative overflow-hidden">
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10" />
-                                    <img
+                                    <Image
                                         src={post.image}
                                         alt={post.title}
-                                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                        fill
+                                        className="object-cover transition-transform duration-500 group-hover:scale-105"
                                     />
                                 </div>
                                 <CardHeader className="space-y-2">

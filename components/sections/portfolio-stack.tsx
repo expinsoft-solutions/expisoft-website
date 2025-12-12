@@ -1,18 +1,17 @@
 "use client";
 
-import { Section } from "@/components/ui/section";
 import { Button } from "@/components/ui/button";
 import { PORTFOLIO } from "@/lib/data";
 import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
 import { useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 
 // Card Component
 function Card({
     project,
     index,
-    total,
     progress,
     range,
     targetScale,
@@ -20,7 +19,6 @@ function Card({
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     project: any;
     index: number;
-    total: number;
     progress: MotionValue<number>;
     range: number[];
     targetScale: number;
@@ -82,10 +80,11 @@ function Card({
                             className="w-full h-full"
                         >
                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
+                            <Image
                                 src={project.image}
                                 alt={project.title}
-                                className="w-full h-full object-cover"
+                                fill
+                                className="object-cover"
                             />
                         </motion.div>
                     </div>
@@ -120,7 +119,6 @@ export function PortfolioStack() {
                         key={index}
                         index={index}
                         project={project}
-                        total={PORTFOLIO.length}
                         progress={scrollYProgress}
                         range={[index * 0.25, 1]}
                         targetScale={targetScale}
