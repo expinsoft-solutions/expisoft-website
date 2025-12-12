@@ -1,10 +1,13 @@
+import { Navbar } from "@/components/navbar";
+import { Footer } from "@/components/footer";
 import { Hero } from "@/components/sections/hero";
 import { About } from "@/components/sections/about";
 import { Services } from "@/components/sections/services";
-import { Process } from "@/components/sections/process";
-import { Portfolio } from "@/components/sections/portfolio";
+import { ProcessBeam } from "@/components/sections/process-beam";
+import { PortfolioStack } from "@/components/sections/portfolio-stack";
 import { Testimonials } from "@/components/sections/testimonials";
 import { Contact } from "@/components/sections/contact";
+import { LogoTicker } from "@/components/sections/logo-ticker";
 
 export default function Home() {
   return (
@@ -12,8 +15,8 @@ export default function Home() {
       <Hero />
       <About />
       <Services />
-      <Process />
-      <Portfolio />
+      <ProcessBeam />
+      <PortfolioStack />
       <Testimonials />
       <Contact />
     </main>

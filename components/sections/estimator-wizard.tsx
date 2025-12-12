@@ -103,100 +103,107 @@ export function EstimatorWizard() {
     const isStepValid = step.multi ? true : !!selections[step.id];
 
     return (
-        <Card className="w-full max-w-2xl mx-auto border-primary/20 shadow-2xl bg-card/50 backdrop-blur-xl">
-            <CardHeader className="text-center">
-                <CardTitle className="text-3xl font-bold flex items-center justify-center gap-2">
-                    <Calculator className="w-8 h-8 text-primary" /> Project Estimator
-                </CardTitle>
-                <CardDescription>Get a rough estimate for your dream project in seconds.</CardDescription>
-            </CardHeader>
-            <CardContent className="p-6 md:p-10">
-                <AnimatePresence mode="wait">
-                    {!showResult ? (
-                        <motion.div
-                            key={step.id}
-                            initial={{ opacity: 0, x: 20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            exit={{ opacity: 0, x: -20 }}
-                            className="space-y-8"
-                        >
-                            <div className="space-y-2 text-center">
-                                <h3 className="text-2xl font-semibold">{step.title}</h3>
-                                <p className="text-muted-foreground">{step.description}</p>
-                            </div>
+        <div className="relative w-full max-w-2xl mx-auto">
+            <div className="absolute -inset-1 bg-gradient-to-r from-primary to-blue-600 rounded-2xl blur opacity-20" />
+            <Card className="relative border-border shadow-2xl bg-card/80 backdrop-blur-xl">
+                <CardHeader className="text-center pb-8 border-b border-white/5">
+                    <CardTitle className="text-3xl md:text-4xl font-bold flex items-center justify-center gap-3">
+                        <Calculator className="w-8 h-8 text-primary" />
+                        Project Estimator
+                    </CardTitle>
+                    <CardDescription className="text-lg mt-2">Get a rough estimate for your dream project in seconds.</CardDescription>
+                </CardHeader>
+                <CardContent className="p-6 md:p-10">
+                    <AnimatePresence mode="wait">
+                        {!showResult ? (
+                            <motion.div
+                                key={step.id}
+                                initial={{ opacity: 0, x: 20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                exit={{ opacity: 0, x: -20 }}
+                                className="space-y-8"
+                            >
+                                <div className="space-y-2 text-center">
+                                    <h3 className="text-2xl font-semibold">{step.title}</h3>
+                                    <p className="text-muted-foreground">{step.description}</p>
+                                </div>
 
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                {step.options.map((option) => {
-                                    const isSelected = step.multi
-                                        ? (selections[step.id] as SelectionItem[])?.some((item: SelectionItem) => item.id === option.id)
-                                        : (selections[step.id] as SelectionItem)?.id === option.id;
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    {step.options.map((option) => {
+                                        const isSelected = step.multi
+                                            ? (selections[step.id] as SelectionItem[])?.some((item: SelectionItem) => item.id === option.id)
+                                            : (selections[step.id] as SelectionItem)?.id === option.id;
 
-                                    return (
-                                        <div
-                                            key={option.id}
-                                            onClick={() => handleSelect(step.id, option.id, !!step.multi, option.cost)}
-                                            className={cn(
-                                                "p-4 rounded-xl border-2 cursor-pointer transition-all duration-200 flex items-center justify-between group hover:border-primary/50",
-                                                isSelected
-                                                    ? "border-primary bg-primary/10"
-                                                    : "border-border bg-background/50"
-                                            )}
-                                        >
-                                            <span className="font-medium">{option.label}</span>
-                                            {isSelected && <Check className="w-5 h-5 text-primary" />}
+                                        return (
+                                            <div
+                                                key={option.id}
+                                                onClick={() => handleSelect(step.id, option.id, !!step.multi, option.cost)}
+                                                className={cn(
+                                                    "p-4 rounded-xl border cursor-pointer transition-all duration-300 flex items-center justify-between group relative overflow-hidden",
+                                                    isSelected
+                                                        ? "border-primary bg-primary/10 text-primary"
+                                                        : "border-white/5 bg-white/5 hover:border-primary/50 hover:bg-white/10"
+                                                )}
+                                            >
+                                                <span className="font-medium relative z-10">{option.label}</span>
+                                                {isSelected && <Check className="w-5 h-5 relative z-10" />}
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+
+                                <div className="flex justify-between pt-8 border-t border-white/5">
+                                    <Button variant="ghost" onClick={prevStep} disabled={currentStep === 0} className="hover:bg-white/5">
+                                        <ChevronLeft className="mr-2 h-4 w-4" /> Back
+                                    </Button>
+                                    <div className="flex gap-2 items-center">
+                                        {STEPS.map((_, i) => (
+                                            <div
+                                                key={i}
+                                                className={cn(
+                                                    "w-2.5 h-2.5 rounded-full transition-all duration-500",
+                                                    i === currentStep ? "bg-primary w-8" : "bg-white/20"
+                                                )}
+                                            />
+                                        ))}
+                                    </div>
+                                    <Button onClick={nextStep} disabled={!isStepValid} className="px-8">
+                                        {currentStep === STEPS.length - 1 ? "Calculate" : "Next"} <ChevronRight className="ml-2 h-4 w-4" />
+                                    </Button>
+                                </div>
+                            </motion.div>
+                        ) : (
+                            <motion.div
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                className="text-center space-y-8 py-8"
+                            >
+                                <div className="space-y-4">
+                                    <h3 className="text-2xl font-semibold text-muted-foreground">Estimated Investment</h3>
+                                    <div className="inline-block relative">
+                                        <div className="absolute -inset-4 bg-primary/20 blur-xl rounded-full" />
+                                        <div className="relative text-7xl md:text-8xl font-bold text-foreground tracking-tighter">
+                                            ${calculateTotal().toLocaleString()}
                                         </div>
-                                    );
-                                })}
-                            </div>
-
-                            <div className="flex justify-between pt-4">
-                                <Button variant="ghost" onClick={prevStep} disabled={currentStep === 0}>
-                                    <ChevronLeft className="mr-2 h-4 w-4" /> Back
-                                </Button>
-                                <div className="flex gap-1 items-center">
-                                    {STEPS.map((_, i) => (
-                                        <div
-                                            key={i}
-                                            className={cn(
-                                                "w-2 h-2 rounded-full transition-colors",
-                                                i === currentStep ? "bg-primary" : "bg-muted"
-                                            )}
-                                        />
-                                    ))}
+                                    </div>
+                                    <p className="text-muted-foreground max-w-md mx-auto">
+                                        *This is a ballpark estimate based on your inputs. Final scope and costs are determined after a detailed discovery phase.
+                                    </p>
                                 </div>
-                                <Button onClick={nextStep} disabled={!isStepValid}>
-                                    {currentStep === STEPS.length - 1 ? "Calculate" : "Next"} <ChevronRight className="ml-2 h-4 w-4" />
-                                </Button>
-                            </div>
-                        </motion.div>
-                    ) : (
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            className="text-center space-y-8"
-                        >
-                            <div className="space-y-2">
-                                <h3 className="text-2xl font-semibold">Estimated Cost</h3>
-                                <div className="text-6xl font-bold text-primary tracking-tighter">
-                                    ${calculateTotal().toLocaleString()}
-                                </div>
-                                <p className="text-muted-foreground">
-                                    *This is a rough estimate. Final cost may vary based on specific requirements.
-                                </p>
-                            </div>
 
-                            <div className="flex justify-center gap-4">
-                                <Button variant="outline" onClick={reset}>
-                                    <RefreshCcw className="mr-2 h-4 w-4" /> Start Over
-                                </Button>
-                                <Button size="lg" asChild>
-                                    <a href="/contact">Get Official Quote</a>
-                                </Button>
-                            </div>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
-            </CardContent>
-        </Card>
+                                <div className="flex flex-col md:flex-row justify-center gap-4 pt-4">
+                                    <Button variant="outline" onClick={reset} size="lg" className="border-white/10 hover:bg-white/5">
+                                        <RefreshCcw className="mr-2 h-4 w-4" /> Start Over
+                                    </Button>
+                                    <Button size="lg" className="px-8" asChild>
+                                        <a href="/contact">Book Strategy Call</a>
+                                    </Button>
+                                </div>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
+                </CardContent>
+            </Card>
+        </div>
     );
 }

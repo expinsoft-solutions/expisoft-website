@@ -143,6 +143,57 @@ export function About() {
                     </div>
                 </div>
 
+                {/* Team Section */}
+                <div className="mt-32 mb-24">
+                    <div className="text-center md:mb-16 mb-12">
+                        <h3 className="text-3xl md:text-5xl font-bold mb-6">Meet the Visionaries</h3>
+                        <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
+                            The minds behind the code. We are a diverse team of engineers, designers, and strategists united by a passion for excellence.
+                        </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        {[
+                            { name: "Alex Chen", role: "CEO & Founder", img: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80" },
+                            { name: "Sarah Miller", role: "Head of Design", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" },
+                            { name: "David Kim", role: "CTO", img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=800&q=80" }
+                        ].map((member, i) => (
+                            <motion.div
+                                key={member.name}
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: i * 0.2 }}
+                                className="group relative"
+                            >
+                                <div className="relative overflow-hidden rounded-3xl aspect-[3/4] mb-4 border border-white/10">
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10" />
+                                    <img
+                                        src={member.img}
+                                        alt={member.name}
+                                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                    />
+                                    <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-20">
+                                        <div className="flex gap-4 justify-center">
+                                            {/* Social Placeholder Icons */}
+                                            <div className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center hover:bg-white/20 transition-colors cursor-pointer">
+                                                <Users className="w-5 h-5 text-white" />
+                                            </div>
+                                            <div className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center hover:bg-white/20 transition-colors cursor-pointer">
+                                                <Globe className="w-5 h-5 text-white" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="text-center">
+                                    <h4 className="text-2xl font-bold">{member.name}</h4>
+                                    <p className="text-primary font-medium">{member.role}</p>
+                                </div>
+                            </motion.div>
+                        ))}
+                    </div>
+                </div>
+
                 {/* Our Journey / Milestones Section */}
                 <div className="mt-24 max-w-4xl mx-auto">
                     <h3 className="text-3xl font-bold text-center mb-12">Our Journey</h3>

@@ -4,14 +4,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MagneticButton } from "@/components/ui/magnetic-button";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, useMotionValue, useSpring } from "framer-motion";
 import { useRef } from "react";
-// Globe removed for performance optimization
-// import dynamic from "next/dynamic";
-// const Globe = dynamic(() => import("@/components/ui/globe").then((mod) => mod.Globe), {
-//     ssr: false,
-//     loading: () => <div className="w-full h-full bg-transparent" />,
-// });
 
 export function Hero() {
     const ref = useRef(null);
@@ -20,102 +14,159 @@ export function Hero() {
         offset: ["start start", "end start"],
     });
 
-    const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
+    const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
     const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
 
+    // 3D Tilt Effect State
+    const x = useMotionValue(0);
+    const yRotate = useMotionValue(0);
+
+    const mouseXSpring = useSpring(x);
+    const mouseYSpring = useSpring(yRotate);
+
+    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+        const { clientX, clientY, currentTarget } = e;
+        const { width, height, left, top } = currentTarget.getBoundingClientRect();
+
+        const xPct = (clientX - left) / width - 0.5;
+        const yPct = (clientY - top) / height - 0.5;
+
+        x.set(xPct * 20); // Rotate Y axis based on X mouse position
+        yRotate.set(yPct * -20); // Rotate X axis based on Y mouse position
+    };
+
+    const handleMouseLeave = () => {
+        x.set(0);
+        yRotate.set(0);
+    };
+
     return (
-        <section ref={ref} id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-            {/* Premium Architectural Grid Background - Full Width */}
-            <div className="absolute inset-0 -z-10 h-full w-full bg-background">
-                {/* Radial Gradient for "Spotlight" effect */}
-                <div className="absolute h-full w-full bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-[0.03]" />
+        <section ref={ref} id="hero" className="relative min-h-[120vh] flex flex-col items-center justify-start pt-32 overflow-hidden">
 
-                {/* Main Grid Lines */}
-                <svg className="absolute inset-0 w-full h-full opacity-[0.02] dark:opacity-[0.05]" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <pattern id="hero-grid" width="80" height="80" patternUnits="userSpaceOnUse">
-                            <path d="M 80 0 L 0 0 0 80" fill="none" stroke="currentColor" strokeWidth="1" />
-                        </pattern>
-                    </defs>
-                    <rect width="100%" height="100%" fill="url(#hero-grid)" />
-                </svg>
-
-                {/* Glowing Orb Top Center */}
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[400px] bg-primary/20 opacity-30 blur-[100px] rounded-full pointer-events-none" />
+            {/* Background Atmosphere - kept separate from global particles for section specific mood */}
+            <div className="absolute inset-0 z-0 pointer-events-none">
+                <div className="absolute top-[-10%] w-full h-[600px] bg-primary/10 blur-[150px] rounded-full mix-blend-screen" />
             </div>
 
-            {/* Content Container */}
-            <div className="container mx-auto px-4 md:px-6 relative z-10 pt-32 pb-16 md:pt-48 md:pb-32">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="container mx-auto px-4 relative z-10 flex flex-col items-center text-center">
+
+                {/* Badge */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2 }}
+                    className="mb-8 inline-flex items-center rounded-full border border-primary/20 bg-background/50 px-4 py-1.5 text-sm font-medium text-foreground backdrop-blur-md shadow-[0_0_15px_rgba(59,130,246,0.2)]"
+                >
+                    <span className="flex h-2 w-2 rounded-full bg-primary mr-2 animate-pulse shadow-[0_0_10px_rgba(59,130,246,0.8)]" />
+                    Premier Digital Transformation Agency
+                </motion.div>
+
+                {/* Main Heading */}
+                <motion.h1
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8, ease: "easeOut" }}
+                    className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tight text-foreground mb-6"
+                >
+                    Digital <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400 drop-shadow-lg">Excellence.</span>
+                </motion.h1>
+
+                {/* Subheading */}
+                <motion.p
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+                    className="text-xl md:text-2xl text-muted-foreground/80 max-w-2xl mb-10 font-light"
+                >
+                    We engineer scalable digital solutions for forward-thinking enterprises. Elevate your brand with precision code and visionary design.
+                </motion.p>
+
+                {/* CTAs */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
+                    className="flex flex-col sm:flex-row gap-4 mb-20"
+                >
+                    <MagneticButton>
+                        <Button size="lg" className="text-lg px-8 h-14 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_0_20px_rgba(59,130,246,0.4)] transition-all hover:scale-105" asChild>
+                            <Link href="#contact">
+                                Start Your Project <ArrowRight className="ml-2 h-5 w-5" />
+                            </Link>
+                        </Button>
+                    </MagneticButton>
+                    <Button variant="ghost" size="lg" className="text-lg px-8 h-14 rounded-full text-foreground hover:bg-primary/5 backdrop-blur-sm transition-all hover:scale-105 border border-primary/20 hover:border-primary/40" asChild>
+                        <Link href="#portfolio">
+                            View Our Work
+                        </Link>
+                    </Button>
+                </motion.div>
+
+                {/* 3D Floating Dashboard Container */}
+                <motion.div
+                    style={{ y, opacity, perspective: "1200px" }}
+                    className="w-full max-w-6xl mx-auto h-[400px] md:h-[600px] relative z-20 group"
+                    onMouseMove={handleMouseMove}
+                    onMouseLeave={handleMouseLeave}
+                >
+                    {/* The Tiltable Element */}
                     <motion.div
-                        initial={{ opacity: 0, x: -50 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.8, ease: "easeOut" }}
-                        className="space-y-8"
+                        style={{
+                            rotateY: mouseXSpring,
+                            rotateX: mouseYSpring,
+                            transformStyle: "preserve-3d"
+                        }}
+                        className="relative w-full h-full rounded-xl border border-white/10 bg-black/40 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden"
                     >
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.2 }}
-                            className="inline-flex items-center rounded-full border border-primary/10 bg-primary/5 px-4 py-1.5 text-sm font-medium text-foreground backdrop-blur-sm shadow-sm"
-                        >
-                            <span className="flex h-2 w-2 rounded-full bg-emerald-500 mr-2 animate-pulse" />
-                            Premier Digital Transformation Agency
-                        </motion.div>
+                        {/* Glow Behind */}
+                        <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 to-purple-500/10 opacity-50 mix-blend-overlay" />
 
-                        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[0.9] text-foreground">
-                            Digital <br />
-                            <span className="text-muted-foreground/50">Excellence.</span>
-                        </h1>
-
-                        <p className="text-xl text-muted-foreground max-w-[500px] leading-relaxed font-light">
-                            We engineer scalable digital solutions for forward-thinking enterprises. Elevate your brand with precision code and visionary design.
-                        </p>
-
-                        <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                            <MagneticButton>
-                                <Button size="lg" className="text-lg px-8 h-14 rounded-full bg-foreground text-background hover:bg-foreground/90 shadow-2xl transition-all hover:scale-105" asChild>
-                                    <Link href="#contact">
-                                        Start Your Project <ArrowRight className="ml-2 h-5 w-5" />
-                                    </Link>
-                                </Button>
-                            </MagneticButton>
-                            <Button variant="ghost" size="lg" className="text-lg px-8 h-14 rounded-full text-foreground hover:bg-foreground/5 backdrop-blur-sm transition-all hover:scale-105 border border-border/50" asChild>
-                                <Link href="#portfolio">
-                                    View Our Work
-                                </Link>
-                            </Button>
-                        </div>
-                    </motion.div>
-
-                    <motion.div
-                        style={{ y, opacity }}
-                        className="relative h-[500px] lg:h-[700px] w-full perspective-1000"
-                    >
-                        <motion.div
-                            initial={{ opacity: 0, rotateY: -30, scale: 0.8 }}
-                            animate={{ opacity: 1, rotateY: -12, scale: 1 }}
-                            transition={{ duration: 1.2, ease: "easeOut" }}
-                            whileHover={{ rotateY: 0, scale: 1.05 }}
-                            className="relative w-full h-full transform-style-3d transition-transform duration-500"
-                        >
-                            <div className="relative w-full h-full flex items-center justify-center">
-                                {/* Static Placeholder for Performance */}
-                                <div className="w-[300px] h-[300px] md:w-[450px] md:h-[450px] rounded-full bg-gradient-to-br from-primary/20 to-purple-500/20 blur-3xl animate-pulse" />
-                                <div className="absolute inset-0 bg-grid-white/[0.02] bg-[size:50px_50px] mask-image:radial-gradient(ellipse_at_center,white,transparent)" />
+                        {/* Fake UI / Dashboard Content (Instead of an image for now, CSS drawn UI) */}
+                        <div className="absolute inset-0 flex flex-col p-6">
+                            {/* App Header */}
+                            <div className="w-full h-12 border-b border-white/10 flex items-center justify-between px-4 mb-6">
+                                <div className="flex gap-2">
+                                    <div className="w-3 h-3 rounded-full bg-red-500/50" />
+                                    <div className="w-3 h-3 rounded-full bg-yellow-500/50" />
+                                    <div className="w-3 h-3 rounded-full bg-green-500/50" />
+                                </div>
+                                <div className="h-6 w-1/3 bg-white/5 rounded-full" />
+                                <div className="w-8 h-8 rounded-full bg-white/10" />
                             </div>
 
-                            {/* Glass Overlay Card */}
-                            <div className="absolute bottom-10 right-10 p-6 rounded-2xl bg-card/40 backdrop-blur-xl border border-border/50 shadow-xl max-w-xs transform translate-z-20">
-                                <div className="text-sm font-medium text-muted-foreground">Latest Project</div>
-                                <div className="text-lg font-bold text-card-foreground">FinTech Dashboard</div>
-                                <div className="mt-2 h-1 w-full bg-primary/20 rounded-full overflow-hidden">
-                                    <div className="h-full w-3/4 bg-primary rounded-full" />
+                            {/* App Body */}
+                            <div className="flex-1 flex gap-6">
+                                {/* Sidebar */}
+                                <div className="w-60 hidden md:block h-full border-r border-white/10 p-4 space-y-4">
+                                    {[1, 2, 3, 4].map(i => (
+                                        <div key={i} className="h-10 w-full rounded-lg bg-white/5 animate-pulse" style={{ animationDelay: `${i * 0.1}s` }} />
+                                    ))}
+                                </div>
+
+                                {/* Main Content */}
+                                <div className="flex-1 space-y-6 p-4">
+                                    <div className="flex gap-4">
+                                        <div className="h-32 flex-1 rounded-xl bg-gradient-to-br from-primary/20 to-transparent border border-white/5 relative overflow-hidden group-hover:border-primary/50 transition-colors">
+                                            <div className="absolute bottom-4 left-4 text-2xl font-bold">84%</div>
+                                            <div className="absolute bottom-4 right-4 text-xs text-muted-foreground">Growth</div>
+                                        </div>
+                                        <div className="h-32 flex-1 rounded-xl bg-white/5 border border-white/5" />
+                                        <div className="h-32 flex-1 rounded-xl bg-white/5 border border-white/5" />
+                                    </div>
+                                    <div className="h-64 w-full rounded-xl bg-white/5 border border-white/5 relative overflow-hidden">
+                                        {/* Chart Line Simulation */}
+                                        <svg className="absolute bottom-0 left-0 right-0 h-32 w-full" preserveAspectRatio="none">
+                                            <path d="M0,100 C150,50 300,120 450,80 C600,40 750,90 900,20 L900,128 L0,128 Z" fill="rgba(59, 130, 246, 0.2)" />
+                                            <path d="M0,100 C150,50 300,120 450,80 C600,40 750,90 900,20" fill="none" stroke="rgba(59, 130, 246, 0.8)" strokeWidth="3" />
+                                        </svg>
+                                    </div>
                                 </div>
                             </div>
-                        </motion.div>
+                        </div>
+
                     </motion.div>
-                </div>
+                </motion.div>
+
             </div>
         </section>
     );

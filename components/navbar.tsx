@@ -30,9 +30,9 @@ export function Navbar() {
         >
             <div
                 className={cn(
-                    "mx-auto transition-all duration-300 ease-in-out flex items-center justify-between px-6 py-4",
+                    "mx-auto transition-all duration-300 ease-in-out flex items-center justify-between px-6 py-4 gap-8",
                     isScrolled
-                        ? "max-w-4xl rounded-full bg-background/70 backdrop-blur-2xl border border-white/10 shadow-2xl shadow-black/5"
+                        ? "max-w-5xl rounded-full bg-background/70 backdrop-blur-2xl border border-border shadow-2xl shadow-black/5"
                         : "max-w-7xl bg-transparent"
                 )}
             >

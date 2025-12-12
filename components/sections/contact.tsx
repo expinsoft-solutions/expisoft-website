@@ -93,29 +93,40 @@ export function Contact() {
                         </p>
                     </div>
 
-                    <div className="space-y-6">
-                        {[
-                            { icon: Mail, label: "Email Us", value: "contact@expinsoft.com" },
-                            { icon: Phone, label: "Call Us", value: "+1 (672) 762-9305" },
-                            { icon: MapPin, label: "Visit Us", value: "1462 Moore Place, Coquitlam, BC V3B 3B9" },
-                        ].map((item, index) => (
-                            <motion.div
-                                key={index}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: index * 0.1 }}
-                                className="flex items-center gap-4 group"
-                            >
-                                <div className="h-12 w-12 rounded-2xl bg-secondary/20 border border-border/50 flex items-center justify-center text-primary group-hover:bg-primary/20 group-hover:scale-110 transition-all duration-300">
-                                    <item.icon className="h-6 w-6" />
+                    <div className="space-y-8">
+                        <div className="bg-card/30 border border-white/5 rounded-3xl p-2 relative overflow-hidden group">
+                            {/* Map Placeholder */}
+                            <div className="relative aspect-[2/1] bg-white/5 rounded-2xl overflow-hidden mb-6">
+                                <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80')] bg-cover bg-center opacity-40 grayscale group-hover:grayscale-0 transition-all duration-700" />
+                                <div className="absolute inset-0 bg-blue-500/10 mix-blend-overlay" />
+
+                                {/* Pin */}
+                                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+                                    <div className="relative">
+                                        <div className="w-4 h-4 bg-primary rounded-full relative z-10 animate-ping absolute inset-0" />
+                                        <div className="w-4 h-4 bg-primary rounded-full relative z-20 border-2 border-white" />
+                                    </div>
                                 </div>
-                                <div>
-                                    <div className="font-medium text-foreground">{item.label}</div>
-                                    <div className="text-muted-foreground group-hover:text-primary transition-colors">{item.value}</div>
-                                </div>
-                            </motion.div>
-                        ))}
+                            </div>
+
+                            <div className="grid gap-6 px-4 pb-4">
+                                {[
+                                    { icon: Mail, label: "Email Us", value: "contact@expinsoft.com" },
+                                    { icon: Phone, label: "Call Us", value: "+1 (672) 762-9305" },
+                                    { icon: MapPin, label: "Visit Us", value: "1462 Moore Place, Coquitlam, BC" },
+                                ].map((item, index) => (
+                                    <div key={index} className="flex items-center gap-4 group/item">
+                                        <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary group-hover/item:bg-primary group-hover/item:text-white transition-all duration-300">
+                                            <item.icon className="h-5 w-5" />
+                                        </div>
+                                        <div>
+                                            <div className="text-sm text-muted-foreground">{item.label}</div>
+                                            <div className="font-medium text-foreground">{item.value}</div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
                     </div>
 
 

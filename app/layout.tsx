@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
+import { ParticleNetwork } from "@/components/ui/particle-network";
 
 
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-heading" });
@@ -39,6 +40,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <ScrollProgress />
+          <ParticleNetwork />
           <Navbar />
           <main className="flex-grow pb-20">
             {children}
