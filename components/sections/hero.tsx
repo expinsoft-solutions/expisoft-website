@@ -55,7 +55,7 @@ export function Hero() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2 }}
-                    className="mb-8 inline-flex items-center rounded-full border border-primary/20 bg-background/50 px-4 py-1.5 text-sm font-medium text-foreground backdrop-blur-md shadow-[0_0_15px_rgba(59,130,246,0.2)]"
+                    className="mb-6 md:mb-8 inline-flex items-center rounded-full border border-primary/20 bg-background/50 px-3 py-1 md:px-4 md:py-1.5 text-xs md:text-sm font-medium text-foreground backdrop-blur-md shadow-[0_0_15px_rgba(59,130,246,0.2)]"
                 >
                     <span className="flex h-2 w-2 rounded-full bg-primary mr-2 animate-pulse shadow-[0_0_10px_rgba(59,130,246,0.8)]" />
                     Premier Digital Transformation Agency
@@ -66,7 +66,7 @@ export function Hero() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
-                    className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tight text-foreground mb-6"
+                    className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-foreground mb-4 md:mb-6"
                 >
                     Digital <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400 drop-shadow-lg">Excellence.</span>
                 </motion.h1>
@@ -76,7 +76,7 @@ export function Hero() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-                    className="text-xl md:text-2xl text-muted-foreground/80 max-w-2xl mb-10 font-light"
+                    className="text-base sm:text-lg md:text-2xl text-muted-foreground/80 max-w-2xl mb-8 md:mb-10 font-light px-4"
                 >
                     We engineer scalable digital solutions for forward-thinking enterprises. Elevate your brand with precision code and visionary design.
                 </motion.p>
@@ -86,16 +86,16 @@ export function Hero() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-                    className="flex flex-col sm:flex-row gap-4 mb-20"
+                    className="flex flex-col sm:flex-row gap-4 mb-12 md:mb-20 w-full sm:w-auto px-4"
                 >
                     <MagneticButton>
-                        <Button size="lg" className="text-lg px-8 h-14 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_0_20px_rgba(59,130,246,0.4)] transition-all hover:scale-105" asChild>
+                        <Button size="lg" className="w-full sm:w-auto text-base md:text-lg px-8 h-12 md:h-14 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_0_20px_rgba(59,130,246,0.4)] transition-all hover:scale-105" asChild>
                             <Link href="#contact">
                                 Start Your Project <ArrowRight className="ml-2 h-5 w-5" />
                             </Link>
                         </Button>
                     </MagneticButton>
-                    <Button variant="ghost" size="lg" className="text-lg px-8 h-14 rounded-full text-foreground hover:bg-primary/5 backdrop-blur-sm transition-all hover:scale-105 border border-primary/20 hover:border-primary/40" asChild>
+                    <Button variant="ghost" size="lg" className="w-full sm:w-auto text-base md:text-lg px-8 h-12 md:h-14 rounded-full text-foreground hover:bg-primary/5 backdrop-blur-sm transition-all hover:scale-105 border border-primary/20 hover:border-primary/40" asChild>
                         <Link href="#portfolio">
                             View Our Work
                         </Link>
@@ -105,7 +105,7 @@ export function Hero() {
                 {/* 3D Floating Dashboard Container */}
                 <motion.div
                     style={{ y, opacity, perspective: "1200px" }}
-                    className="w-full max-w-6xl mx-auto h-[400px] md:h-[600px] relative z-20 group"
+                    className="w-full max-w-6xl mx-auto h-[300px] md:h-[600px] relative z-20 group"
                     onMouseMove={handleMouseMove}
                     onMouseLeave={handleMouseLeave}
                 >

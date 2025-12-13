@@ -2,7 +2,7 @@
 title: "Technical SEO in 2024: The Developer's Guide to Ranking"
 date: "2024-03-20"
 excerpt: "Why clean code, semantic HTML, and server-side rendering are your secret weapons for specialized search visibility."
-author: "Alex Chen"
+author: "Fahad Ali"
 tags: ["SEO", "Development", "Growth"]
 image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1200&q=80"
 ---

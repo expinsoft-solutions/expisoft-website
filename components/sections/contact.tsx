@@ -16,6 +16,7 @@ import { motion } from "framer-motion";
 const formSchema = z.object({
     firstName: z.string().min(2, "First name is required"),
     lastName: z.string().min(2, "Last name is required"),
+    contactNumber: z.string().optional(),
     email: z.string().email("Invalid email address"),
     message: z.string().min(10, "Message must be at least 10 characters"),
 });
@@ -35,36 +36,26 @@ export function Contact() {
 
     const onSubmit = async (data: FormData) => {
         try {
-            // For static export, we'll use a simple form submission
-            // You can replace this with Formspree, Netlify Forms, or a custom backend
-            const formData = new FormData();
-            Object.entries(data).forEach(([key, value]) => formData.append(key, value));
-
-            // Option 1: Submit to Formspree (recommended for static sites)
-            // Replace 'your-form-id' with your actual Formspree form ID
-            // Sign up at https://formspree.io/ for free form handling
-            const response = await fetch('https://formspree.io/f/your-form-id', {
+            const response = await fetch('/email.php', {
                 method: 'POST',
-                body: formData,
                 headers: {
-                    'Accept': 'application/json'
-                }
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data),
             });
 
-            if (response.ok) {
+            const result = await response.json();
+
+            if (result.success) {
                 setIsSuccess(true);
                 reset();
                 setTimeout(() => setIsSuccess(false), 5000);
             } else {
-                throw new Error('Form submission failed');
+                throw new Error(result.message || 'Form submission failed');
             }
-
-            // Option 2: Alternative - show contact info instead
-            // alert("Thanks for your message! We'll get back to you at contact@expinsoft.com");
-
         } catch (error) {
             console.error('Form submission error:', error);
-            alert("Something went wrong. Please try again or contact us directly at contact@expinsoft.com");
+            alert(error instanceof Error ? error.message : "Something went wrong. Please try again.");
         }
     };
 
@@ -191,15 +182,14 @@ export function Contact() {
                                             />
                                             {errors.lastName && <p className="text-xs text-red-500 ml-1">{errors.lastName.message}</p>}
                                         </div>
-                                        <div className="space-y-2">
-                                            <label htmlFor="lastName" className="text-sm font-medium text-muted-foreground ml-1">Last Name</label>
+                                        <div className="space-y-2 col-span-2">
+                                            <label htmlFor="contactNumber" className="text-sm font-medium text-muted-foreground ml-1">Contact Number <span className="text-muted-foreground/50">(Optional)</span></label>
                                             <Input
-                                                id="lastName"
-                                                {...register("lastName")}
-                                                placeholder="Doe"
+                                                id="contactNumber"
+                                                {...register("contactNumber")}
+                                                placeholder="+1 (555) 000-0000"
                                                 className="bg-background/50 border-input focus:border-primary focus:bg-background/80 transition-all h-12"
                                             />
-                                            {errors.lastName && <p className="text-xs text-red-500 ml-1">{errors.lastName.message}</p>}
                                         </div>
                                     </div>
                                     <div className="space-y-2">

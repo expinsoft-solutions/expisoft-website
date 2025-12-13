@@ -229,19 +229,24 @@ import { CheckCircle2 } from "lucide-react"; // Import this if not available at 
 
 export const TESTIMONIALS = [
     {
-        name: "Sarah Johnson",
-        role: "CTO, TechCorp",
-        content: "EXPINSOFT transformed our digital presence. Their attention to detail and technical expertise are unmatched.",
+        name: "Natasha",
+        role: "Founder, Trona App",
+        content: "Expinsoft did a good job helping with the early stage of my startup’s landing page. Professional, responsive, and handled the setup and technical issues well. Thank you for your work!",
     },
     {
-        name: "Michael Chen",
-        role: "Founder, StartUp Inc.",
-        content: "Working with EXPINSOFT was a game-changer. They delivered our MVP ahead of schedule and it looks fantastic.",
+        name: "Anum Khowaja",
+        role: "Founder, Ak Fintax Advisors",
+        content: "I had a fantastic experience working with Expinsoft and their team,  who created a custom web application for my accounting firm. The application is incredibly smooth, user-friendly, and allows us to handle multiple tasks effortlessly. Team was extremely creative, responsive, and met every request I made in a timely manner. Their work has truly made our day-to-day operations more efficient. I highly recommend Expinsoft to anyone looking for a skilled and reliable team.",
     },
     {
-        name: "Emily Davis",
-        role: "Director of Marketing, GlobalBrands",
-        content: "The team at EXPINSOFT understands modern design. Our new website has significantly increased our conversion rates.",
+        name: "Abdul Majeed",
+        role: "co-founder,Prime Lane Motors",
+        content: "Expinsoft helped me create my business website, it was in perfect way I wanted and tailored some twicks how I wanted, setup great seo’s which helped me show my website on top, and got me some great business.",
+    },
+    {
+        name: "Philip Jackson",
+        role: "Founder, BLB Media",
+        content: "ExpinSoft team handled my website with great professionalism. They were always available to answer my questions and made sure everything was working perfectly. The design is clean, modern, and exactly what I had in mind.",
     },
 ];
 

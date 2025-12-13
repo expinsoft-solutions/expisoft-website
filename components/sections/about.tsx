@@ -29,7 +29,7 @@ export function About() {
                         transition={{ delay: 0.1 }}
                         className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6"
                     >
-                        Not just an agency. <br />
+                        Not just an agency. <br className="hidden md:block" />
                         <span className="text-muted-foreground">We are your growth partners.</span>
                     </motion.h2>
                     <motion.p
@@ -155,9 +155,9 @@ export function About() {
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                         {[
-                            { name: "Alex Chen", role: "CEO & Founder", img: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80" },
-                            { name: "Sarah Miller", role: "Head of Design", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" },
-                            { name: "David Kim", role: "CTO", img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=800&q=80" }
+                            { name: "Fahad Ali", role: "CEO & Founder", img: "/images/founder-fahad.png" },
+                            { name: "Ali Sher", role: "Co-Founder & CTO", img: "/images/cofounder-ali.png" },
+                            { name: "Ali Aashir", role: "Sales & Operations Lead", img: "/images/sales-ali-v2.png" }
                         ].map((member, i) => (
                             <motion.div
                                 key={member.name}

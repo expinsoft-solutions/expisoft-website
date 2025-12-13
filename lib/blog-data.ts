@@ -29,7 +29,7 @@ To stay ahead, developers must embrace these technologies. At EXPINSOFT, we are 
         title: "Why UX Matters More Than Ever",
         excerpt: "In a crowded digital marketplace, user experience is the only true differentiator.",
         date: "November 28, 2025",
-        author: "Sarah Jenkins",
+        author: "Ali Aashir",
         coverImage: "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=800&q=80",
         content: `
 # Why UX Matters More Than Ever
@@ -51,7 +51,7 @@ Don't treat UX as an afterthought. Make it the foundation of your digital strate
         title: "A Strategic Guide to Cloud Migration",
         excerpt: "Moving your legacy systems to the cloud? Here is what you need to know to succeed.",
         date: "October 15, 2025",
-        author: "David Chen",
+        author: "Ali Sher",
         coverImage: "https://images.unsplash.com/photo-1484557052118-f32bd2515075?auto=format&fit=crop&w=800&q=80",
         content: `
 # A Strategic Guide to Cloud Migration

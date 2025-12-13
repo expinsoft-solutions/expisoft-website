@@ -2,7 +2,7 @@
 title: "The Future of Digital Transformation"
 date: "2024-03-15"
 excerpt: "How AI and cloud computing are reshaping enterprise landscapes in 2024."
-author: "Alex Chen"
+author: "Fahad Ali"
 tags: ["Technology", "AI", "Enterprise"]
 image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80"
 ---

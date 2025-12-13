@@ -2,7 +2,7 @@
 title: "Core Web Vitals: Why Speed is Your Best Marketing Asset"
 date: "2024-03-22"
 excerpt: "Understanding LCP, INP, and CLS—and how performance directly correlates with conversion rates."
-author: "David Kim"
+author: "Ali Sher"
 tags: ["Performance", "Web Vitals", "UX"]
 image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
 ---

@@ -73,23 +73,25 @@ export function Navbar() {
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
-                        className="md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border p-6 space-y-4 shadow-2xl"
+                        className="md:hidden absolute top-full left-0 right-0 bg-background border-b border-white/10 p-6 space-y-4 shadow-2xl z-50 overflow-hidden"
                     >
                         {NAV_LINKS.map((link) => (
                             <Link
                                 key={link.href}
                                 href={link.href}
-                                className="block text-lg font-medium text-foreground hover:text-primary transition-colors"
+                                className="block text-lg font-medium text-foreground hover:text-primary transition-colors py-2"
                                 onClick={() => setIsOpen(false)}
                             >
                                 {link.label}
                             </Link>
                         ))}
-                        <Button className="w-full" asChild>
-                            <Link href="/contact" onClick={() => setIsOpen(false)}>
-                                Get Started
-                            </Link>
-                        </Button>
+                        <div className="pt-4 border-t border-white/5">
+                            <Button className="w-full h-12 text-lg" asChild>
+                                <Link href="/contact" onClick={() => setIsOpen(false)}>
+                                    Get Started
+                                </Link>
+                            </Button>
+                        </div>
                     </motion.div>
                 )
             }

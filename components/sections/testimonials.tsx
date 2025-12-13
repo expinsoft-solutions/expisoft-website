@@ -20,13 +20,13 @@ export function Testimonials() {
             </div>
 
             {/* Gradient Masks */}
-            <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-            <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
+            <div className="absolute inset-y-0 left-0 w-8 md:w-32 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
+            <div className="absolute inset-y-0 right-0 w-8 md:w-32 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
 
             <div className="space-y-8 relative z-0">
                 {/* Row 1: Left */}
                 <motion.div
-                    className="flex gap-6"
+                    className="flex gap-4 md:gap-6"
                     animate={{ x: ["0%", "-50%"] }}
                     transition={{
                         repeat: Infinity,
@@ -35,7 +35,7 @@ export function Testimonials() {
                     }}
                 >
                     {[...TESTIMONIALS, ...TESTIMONIALS, ...TESTIMONIALS, ...TESTIMONIALS].map((testimonial, index) => (
-                        <Card key={index} className="w-[400px] flex-shrink-0 bg-white/5 border-white/10 backdrop-blur-md hover:border-primary/30 transition-colors shadow-lg">
+                        <Card key={index} className="w-[300px] md:w-[400px] flex-shrink-0 bg-white/5 border-white/10 backdrop-blur-md hover:border-primary/30 transition-colors shadow-lg">
                             <CardHeader>
                                 <Quote className="h-6 w-6 text-primary mb-2 opacity-50" />
                             </CardHeader>
@@ -43,36 +43,6 @@ export function Testimonials() {
                                 <p className="text-lg font-light leading-relaxed text-foreground/90">&quot;{testimonial.content}&quot;</p>
                                 <div className="flex items-center gap-3">
                                     <div className="h-10 w-10 rounded-full bg-gradient-to-br from-primary to-purple-500" />
-                                    <div>
-                                        <div className="font-semibold text-foreground">{testimonial.name}</div>
-                                        <div className="text-sm text-muted-foreground">{testimonial.role}</div>
-                                    </div>
-                                </div>
-                            </CardContent>
-                        </Card>
-                    ))}
-                </motion.div>
-
-                {/* Row 2: Right */}
-                <motion.div
-                    className="flex gap-6"
-                    initial={{ x: "-50%" }}
-                    animate={{ x: ["-50%", "0%"] }}
-                    transition={{
-                        repeat: Infinity,
-                        ease: "linear",
-                        duration: 45
-                    }}
-                >
-                    {[...TESTIMONIALS, ...TESTIMONIALS, ...TESTIMONIALS, ...TESTIMONIALS].map((testimonial, index) => (
-                        <Card key={index} className="w-[400px] flex-shrink-0 bg-white/5 border-white/10 backdrop-blur-md hover:border-primary/30 transition-colors shadow-lg">
-                            <CardHeader>
-                                <Quote className="h-6 w-6 text-primary mb-2 opacity-50" />
-                            </CardHeader>
-                            <CardContent className="space-y-4">
-                                <p className="text-lg font-light leading-relaxed text-foreground/90">&quot;{testimonial.content}&quot;</p>
-                                <div className="flex items-center gap-3">
-                                    <div className="h-10 w-10 rounded-full bg-gradient-to-br from-blue-500 to-emerald-500" />
                                     <div>
                                         <div className="font-semibold text-foreground">{testimonial.name}</div>
                                         <div className="text-sm text-muted-foreground">{testimonial.role}</div>
