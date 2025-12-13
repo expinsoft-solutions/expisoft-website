@@ -7,9 +7,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // Configuration
-$param_sendgrid_api_key = 'REDACTED_SENDGRID_API_KEY';
-$admin_email = 'contact@expinsoft.com';
-$sender_email = 'contact@expinsoft.com'; // Must be verified in SendGrid
+$param_sendgrid_api_key = 'key here';
+$admin_email = 'email here';
+$sender_email = 'email here'; // Must be verified in SendGrid
 
 // Get JSON input
 $input = json_decode(file_get_contents('php://input'), true);
