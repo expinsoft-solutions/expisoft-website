@@ -23,6 +23,13 @@ const nextConfig = {
     output: 'export', // Enable static export
     trailingSlash: true, // Recommended for static hosting
     distDir: 'out', // Output directory for static files
+    webpack(config) {
+        config.module.rules.push({
+            test: /\.svg$/,
+            use: ["@svgr/webpack"],
+        });
+        return config;
+    },
 };
 
 export default withPWA(nextConfig);

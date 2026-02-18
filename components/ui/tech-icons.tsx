@@ -1,93 +1,77 @@
+"use client";
+
+import React from "react";
+
+// Method 2: Import SVGs as React components (requires SVGR configuration)
+import NextjsIcon from "devicon/icons/nextjs/nextjs-original.svg";
+import ReactIconComponent from "devicon/icons/react/react-original.svg";
+import TypescriptIcon from "devicon/icons/typescript/typescript-original.svg";
+import TailwindcssIcon from "devicon/icons/tailwindcss/tailwindcss-original.svg";
+import NodejsIcon from "devicon/icons/nodejs/nodejs-original.svg";
+import PythonIcon from "devicon/icons/python/python-original.svg";
+import AwsIcon from "devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg";
+import DockerIcon from "devicon/icons/docker/docker-original.svg";
+import PostgresqlIcon from "devicon/icons/postgresql/postgresql-original.svg";
+import GraphqlIcon from "devicon/icons/graphql/graphql-plain.svg";
+import FramermotionIcon from "devicon/icons/framermotion/framermotion-original.svg";
+import VercelIcon from "devicon/icons/vercel/vercel-original.svg";
+import SupabaseIcon from "devicon/icons/supabase/supabase-original.svg";
+
+/**
+ * Individual exports help Next.js resolve client components more reliably.
+ */
+export const IconNextJS = (props: React.SVGProps<SVGSVGElement>) => (
+  <NextjsIcon {...props} />
+);
+export const IconReact = (props: React.SVGProps<SVGSVGElement>) => (
+  <ReactIconComponent {...props} />
+);
+export const IconTypeScript = (props: React.SVGProps<SVGSVGElement>) => (
+  <TypescriptIcon {...props} />
+);
+export const IconTailwind = (props: React.SVGProps<SVGSVGElement>) => (
+  <TailwindcssIcon {...props} />
+);
+export const IconNodeJS = (props: React.SVGProps<SVGSVGElement>) => (
+  <NodejsIcon {...props} />
+);
+export const IconPython = (props: React.SVGProps<SVGSVGElement>) => (
+  <PythonIcon {...props} />
+);
+export const IconAWS = (props: React.SVGProps<SVGSVGElement>) => (
+  <AwsIcon {...props} />
+);
+export const IconDocker = (props: React.SVGProps<SVGSVGElement>) => (
+  <DockerIcon {...props} />
+);
+export const IconPostgreSQL = (props: React.SVGProps<SVGSVGElement>) => (
+  <PostgresqlIcon {...props} />
+);
+export const IconGraphQL = (props: React.SVGProps<SVGSVGElement>) => (
+  <GraphqlIcon fill="#E10098" {...props} />
+);
+export const IconFramer = (props: React.SVGProps<SVGSVGElement>) => (
+  <FramermotionIcon {...props} />
+);
+export const IconVercel = (props: React.SVGProps<SVGSVGElement>) => (
+  <VercelIcon {...props} />
+);
+export const IconSupabase = (props: React.SVGProps<SVGSVGElement>) => (
+  <SupabaseIcon {...props} />
+);
+
 export const TechIcons = {
-    NextJS: (props: React.SVGProps<SVGSVGElement>) => (
-        <svg viewBox="0 0 180 180" fill="none" {...props}>
-            <path
-                d="M180 90C180 139.706 139.706 180 90 180C40.2944 180 0 139.706 0 90C0 40.2944 40.2944 0 90 0C139.706 0 180 40.2944 180 90Z"
-                fill="black"
-            />
-            <path
-                d="M156.494 152.016L72.1091 54H54V125.968H66.1132V69.3824L143.085 160.776C147.884 158.267 152.379 155.336 156.494 152.016Z"
-                fill="white"
-            />
-            <rect x="114" y="54" width="12" height="72" fill="white" />
-        </svg>
-    ),
-    React: (props: React.SVGProps<SVGSVGElement>) => (
-        <svg viewBox="0 0 24 24" fill="none" {...props}>
-            <circle cx="12" cy="12" r="2" fill="#61DAFB" />
-            <g stroke="#61DAFB" strokeWidth="1.5" fill="none">
-                <ellipse cx="12" cy="12" rx="9" ry="3.5" />
-                <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)" />
-                <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(120 12 12)" />
-            </g>
-        </svg>
-    ),
-    TypeScript: (props: React.SVGProps<SVGSVGElement>) => (
-        <svg viewBox="0 0 24 24" fill="none" {...props}>
-            <path d="M1.5 0h21A1.5 1.5 0 0 1 24 1.5v21a1.5 1.5 0 0 1-1.5 1.5h-21A1.5 1.5 0 0 1 0 22.5v-21A1.5 1.5 0 0 1 1.5 0z" fill="#3178C6" />
-            <path d="M13.5 18.375h1.775v-1.125c.3.5.763.85 1.35.988s1.25.112 1.875-.113.975-.587.975-1.162-.275-.95-.65-1.15-1.112-.35-1.85-.413-1.325-.2-1.725-.437-.625-.638-.625-1.288c0-.725.338-1.262.875-1.55s1.288-.387 2.1-.212 1.413.487 1.8 1l-.962 1.088c-.288-.35-.613-.575-.963-.663s-.712-.087-1.075.038-.475.337-.475.687c0 .413.238.713.825.863s1.263.3 1.638.525.662.625.662 1.25c0 .763-.35 1.325-1 1.637s-1.5.313-2.4-.012-1.613-.888-1.85-1.6l1.2-1.013c.275.525.75.9 1.488.988zm-5.75-.499h1.75V11.1h-2.9v1.65h1.15v5.125z" fill="white" />
-        </svg>
-    ),
-    Tailwind: (props: React.SVGProps<SVGSVGElement>) => (
-        <svg viewBox="0 0 24 24" fill="none" {...props}>
-            <path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z" fill="#06B6D4" />
-        </svg>
-    ),
-    NodeJS: (props: React.SVGProps<SVGSVGElement>) => (
-        <svg viewBox="0 0 24 24" fill="none" {...props}>
-            <path d="M12 2L4 6.5V17.5L12 22L20 17.5V6.5L12 2Z" fill="#339933" />
-            <path d="M12 22V12M12 22L20 17.5M12 22L4 17.5" stroke="#339933" strokeOpacity="0.8" />
-            <path d="M12 12L20 6.5M12 12V2M12 12L4 6.5" stroke="white" strokeWidth="0.5" />
-        </svg>
-    ),
-    Python: (props: React.SVGProps<SVGSVGElement>) => (
-        <svg viewBox="0 0 24 24" fill="none" {...props}>
-            <path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12z" fill="none" />
-            <g transform="scale(0.85) translate(2,2)">
-                <path d="M9.9 1.1C6.7 1.1 6.1 2.5 6.1 2.5l.1 2.6h4v.5H4.5C2.1 5.6 1.1 6.9 1.1 9.5c0 2.6.9 3.9 3.4 3.9h1v-1.9c0-2.3 1.3-3.1 3.1-3.1h2.5c1.8 0 2.2-1.2 2.2-2.1V4s.2-2.9-3.4-2.9zm-1.5 1c.5 0 .8.4.8.9 0 .5-.3.9-.8.9s-.8-.4-.8-.9.3-.9.8-.9z" fill="#3776AB" />
-                <path d="M11.5 12.1c2.2 0 3.3-1.1 3.3-3.8 0-2.6-.9-3.9-3.4-3.9h-1v1.9c0 2.3-1.3 3.1-3.1 3.1H4.8c-1.8 0-2.2 1.2-2.2 2.1v2.1s-.2 2.9 3.4 2.9c3.2 0 3.8-1.5 3.8-1.5l-.1-2.5h-4.1v-.6h5.9zm1.5-1c-.5 0-.8-.4-.8-.9s.3-.9.8-.9.8.4.8.9-.3.9-.8.9z" fill="#FFD43B" />
-            </g>
-        </svg>
-    ),
-    AWS: (props: React.SVGProps<SVGSVGElement>) => (
-        <svg viewBox="0 0 24 24" fill="none" {...props}>
-            <path d="M12.2475 24C5.48574 24 0 18.5143 0 11.7525C0 4.99071 5.48574 -0.494965 12.2475 -0.494965C19.0093 -0.494965 24.495 4.99071 24.495 11.7525C24.495 18.5143 19.0093 24 12.2475 24Z" fill="#232F3E" />
-            <path d="M16.4 12.5C16.4 14.1 15.2 15.2 13.9 15.3C12.8 15.4 11.9 14.8 11.9 14.8V15.1C11.9 16.4 13.1 16.6 14 16.6C14.7 16.6 15.4 16.4 15.8 16.3L16.2 17.6C15.6 17.8 14.6 18.1 13.5 18C11.3 17.9 10.3 16.6 10.3 14.8V11.2H8.8V9.9H10.3V8.1L11.9 7.6V9.9H14.1V11.2H11.9V14.4C11.9 15.1 12.3 15.4 12.9 15.3C13.2 15.2 13.8 15 14.2 14.4L15.3 12.8L16.4 12.5Z" fill="#FF9900" />
-            <path d="M5.8999 15.2L4.3999 9.89999H6.1999L7.0999 13.6L7.9999 9.89999H9.4999L10.3 13.6L11.2 9.89999H12.9L11.2 15.2H9.3999L8.4999 11.4L7.5999 15.2H5.8999Z" fill="white" />
-            <path d="M18.8 15.2H17.1L16.3 14L15.4 15.2H13.8L15.4 13.1L14 11.2H15.7L16.4 12.2L17.1 11.2H18.7L17.2 13.1L18.8 15.2Z" fill="white" />
-            <path d="M13.5 18.5C13.5 18.5 13.2 19.3 10.2 19.2C7.3 19.1 6.5 18 6.5 18L6.8 17.5C6.8 17.5 8.1 18.2 10 18.3C12 18.4 12.8 17.9 12.8 17.9L13.5 18.5Z" fill="#FF9900" />
-        </svg>
-    ),
-    Docker: (props: React.SVGProps<SVGSVGElement>) => (
-        <svg viewBox="0 0 24 24" fill="none" {...props}>
-            <path d="M13.9 10.2H15.5V11.8H13.9V10.2ZM13.9 7.8H15.5V9.4H13.9V7.8ZM11.3 10.2H13V11.8H11.3V10.2ZM11.3 7.8H13V9.4H11.3V7.8ZM11.3 5.4H13V6.9H11.3V5.4ZM8.7 10.2H10.4V11.8H8.7V10.2ZM8.7 7.8H10.4V9.4H8.7V7.8ZM8.7 5.4H10.4V6.9H8.7V5.4ZM6.1 10.2H7.8V11.8H6.1V10.2ZM6.1 7.8H7.8V9.4H6.1V7.8ZM3.5 10.2H5.2V11.8H3.5V10.2Z" fill="#2496ED" />
-            <path d="M22.5 11.4C22.2 11.4 21.9 11.4 21.6 11.5V11.4H20.7V7.9H20.6V5.4H18.9V7.9H18.8V11.6H17.5V12.7H2.8C2.1 13.8 2.2 15.7 3.5 17.1C5.1 18.9 7.9 19.7 11.6 19.7C17.3 19.7 20 17 21.3 15C21.9 15.1 22.2 15 22.5 15C23.6 15 24.5 14.2 24.5 13.2C24.5 12.2 23.6 11.4 22.5 11.4Z" fill="#2496ED" />
-        </svg>
-    ),
-    PostgreSQL: (props: React.SVGProps<SVGSVGElement>) => (
-        <svg viewBox="0 0 24 24" fill="none" {...props}>
-            <path d="M12 0C5.37 0 0 5.37 0 12C0 18.63 5.37 24 12 24C18.63 24 24 18.63 24 12C24 5.37 18.63 0 12 0ZM12.18 20.37C8.11 20.37 4.97 18.06 4.97 13.85C4.97 9.8 8.04 6.75 11.81 6.75C14.77 6.75 16.5 8.16 17.34 10.16L15.35 11.64C14.69 10.4 13.79 9.39 12.02 9.39C9.72 9.39 7.95 11.23 7.95 13.84C7.95 16.29 9.57 17.9 11.97 17.9C13.56 17.9 14.54 17.2 15.02 16.33L17.7 17.55C16.89 19.33 14.93 20.37 12.18 20.37Z" fill="#336791" />
-        </svg>
-    ),
-    GraphQL: (props: React.SVGProps<SVGSVGElement>) => (
-        <svg viewBox="0 0 24 24" fill="none" {...props}>
-            <path d="M12 0L24 20.76H19.2L12 8.76L4.8 20.76H0L12 0Z" fill="#E10098" />
-        </svg>
-    ),
-    Framer: (props: React.SVGProps<SVGSVGElement>) => (
-        <svg viewBox="0 0 24 24" fill="none" {...props}>
-            <path d="M4 0h16v8h-8zM4 12V8h8V4H4zM12 24l8-8H12v-4h8V8h-8z" fill="white" />
-        </svg>
-    ),
-    Vercel: (props: React.SVGProps<SVGSVGElement>) => (
-        <svg viewBox="0 0 24 24" fill="none" {...props}>
-            <path d="M12 1L24 22H0L12 1Z" fill="white" />
-        </svg>
-    ),
-    Supabase: (props: React.SVGProps<SVGSVGElement>) => (
-        <svg viewBox="0 0 24 24" fill="none" {...props}>
-            <path d="M12 24C5.37258 24 0 18.6274 0 12C0 5.37258 5.37258 0 12 0C18.6274 0 24 5.37258 24 12C24 18.6274 18.6274 24 12 24Z" fill="#3ECF8E" />
-            <path d="M14.64 3.6L5.64 12H11.64V20.4L20.64 12H14.64V3.6Z" fill="white" />
-        </svg>
-    ),
+  NextJS: IconNextJS,
+  React: IconReact,
+  TypeScript: IconTypeScript,
+  Tailwind: IconTailwind,
+  NodeJS: IconNodeJS,
+  Python: IconPython,
+  AWS: IconAWS,
+  Docker: IconDocker,
+  PostgreSQL: IconPostgreSQL,
+  GraphQL: IconGraphQL,
+  Framer: IconFramer,
+  Vercel: IconVercel,
+  Supabase: IconSupabase,
 };
