@@ -20,9 +20,9 @@ const nextConfig = {
             },
         ],
     },
-    output: 'export', // Enable static export
-    trailingSlash: true, // Recommended for static hosting
-    distDir: 'out', // Output directory for static files
+    // output: 'export', // Removed to support API routes
+    // trailingSlash: true,
+    // distDir: 'out',
     webpack(config) {
         config.module.rules.push({
             test: /\.svg$/,
