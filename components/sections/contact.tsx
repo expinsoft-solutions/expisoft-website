@@ -117,16 +117,34 @@ export function Contact() {
                     icon: Mail,
                     label: "Email Us",
                     value: "contact@expinsoft.com",
+                    href: "mailto:contact@expinsoft.com",
                   },
-                  { icon: Phone, label: "Call Us", value: "+1 (672) 762-9305" },
+                  {
+                    icon: Phone,
+                    label: "Call Us",
+                    value: "+1 (236) 887-2256",
+                    href: "https://wa.me/12368872256",
+                  },
                   {
                     icon: MapPin,
                     label: "Visit Us",
                     value: "1462 Moore Place, Coquitlam, BC",
+                    href: "https://maps.google.com/?q=1462+Moore+Place,+Coquitlam,+BC",
                   },
                 ].map((item, index) => (
-                  <div
+                  <a
                     key={index}
+                    href={item.href}
+                    target={
+                      item.icon === MapPin || item.icon === Phone
+                        ? "_blank"
+                        : undefined
+                    }
+                    rel={
+                      item.icon === MapPin || item.icon === Phone
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
                     className="flex items-center gap-4 group/item"
                   >
                     <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary group-hover/item:bg-primary group-hover/item:text-white transition-all duration-300">
@@ -140,7 +158,7 @@ export function Contact() {
                         {item.value}
                       </div>
                     </div>
-                  </div>
+                  </a>
                 ))}
               </div>
             </div>

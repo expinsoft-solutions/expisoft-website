@@ -120,12 +120,20 @@ export function Footer() {
               <br />
               Canada
             </p>
-            <p className="text-lg font-medium text-foreground">
+            <a
+              href="mailto:contact@expinsoft.com"
+              className="text-lg font-medium text-foreground block hover:text-primary transition-colors"
+            >
               contact@expinsoft.com
-            </p>
-            <p className="text-lg font-medium text-foreground mt-2">
-              +1 (672) 762-9305
-            </p>
+            </a>
+            <a
+              href="https://wa.me/12368872256"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-lg font-medium text-foreground mt-2 block hover:text-primary transition-colors"
+            >
+              +1 (236) 887-2256
+            </a>
           </div>
         </div>
 
