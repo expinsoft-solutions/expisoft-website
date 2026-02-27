@@ -34,20 +34,25 @@ jobs:
           mkdir -p .next/standalone/tmp
           touch .next/standalone/tmp/restart.txt
 
-      - name: Deploy to cPanel via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
-        with:
-          # Define these secrets in your GitHub Repository -> Settings -> Secrets and variables -> Actions
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          # Path to deploy the standalone built application
-          local-dir: .next/standalone/
-          # Change this to the root path of the Node app on Namecheap related to the FTP user
-          # e.g., if you created the node app at /repositories/expinsoft, use /repositories/expinsoft/
-          server-dir: /public_html/expinsoft/
-          # Avoid uploading git files that aren't necessary
-          exclude: |
-            **/.git*
-            **/.git*/**
-            .github/**
+      - name: Deploy to cPanel via SSH/Rsync
+        uses: easingthemes/ssh-deploy@main
+        env:
+          # SSH Configuration Secrets
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          REMOTE_HOST: ${{ secrets.SSH_HOST }}
+          REMOTE_USER: ${{ secrets.SSH_USERNAME }}
+          # Pathphrase for the SSH Key (if one was set in cPanel)
+          SSH_PASSPHRASE: ${{ secrets.SSH_PASSPHRASE }}
+          # Namecheap default SSH port is 21098
+          REMOTE_PORT: ${{ secrets.SSH_PORT || '21098' }}
+
+          # Source directory from GitHub Actions runner (.next/standalone contains everything)
+          SOURCE: .next/standalone/
+
+          # Target directory on Namecheap (Relative to your cPanel home directory)
+          # e.g., if it's in public_html/expinsoft, use that.
+          TARGET: public_html/expinsoft/
+
+          # Do not delete files on the server that aren't in the deployment
+          ARGS: -rlgoDzvc -i
+          EXCLUDE: /.git/, /.github/
