@@ -3,7 +3,7 @@ name: Deploy Next.js to Namecheap cPanel
 on:
   push:
     branches:
-      - cicd-check # Change this to your default branch if it is different
+      - main # Change this to your default branch if it is different
 
 jobs:
   build-and-deploy:
