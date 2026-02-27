@@ -45,7 +45,7 @@ jobs:
           local-dir: .next/standalone/
           # Change this to the root path of the Node app on Namecheap related to the FTP user
           # e.g., if you created the node app at /repositories/expinsoft, use /repositories/expinsoft/
-          server-dir: /public_html/expinsoft
+          server-dir: /public_html/expinsoft/
           # Avoid uploading git files that aren't necessary
           exclude: |
             **/.git*
