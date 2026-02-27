@@ -41,8 +41,6 @@ jobs:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           REMOTE_HOST: ${{ secrets.SSH_HOST }}
           REMOTE_USER: ${{ secrets.SSH_USERNAME }}
-          # Pathphrase for the SSH Key (if one was set in cPanel)
-          SSH_PASSPHRASE: ${{ secrets.SSH_PASSPHRASE }}
           # Namecheap default SSH port is 21098
           REMOTE_PORT: ${{ secrets.SSH_PORT || '21098' }}
 
