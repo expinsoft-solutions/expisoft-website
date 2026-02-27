@@ -20,7 +20,7 @@ const nextConfig = {
             },
         ],
     },
-    // output: 'export', // Removed to support API routes
+    output: 'standalone', // Generates a standalone folder for optimized cPanel deployment
     // trailingSlash: true,
     // distDir: 'out',
     webpack(config) {

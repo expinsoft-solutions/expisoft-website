@@ -1,0 +1,53 @@
+name: Deploy Next.js to Namecheap cPanel
+
+on:
+  push:
+    branches:
+      - cicd-check # Change this to your default branch if it is different
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24" # Use the same Node version as your local environment
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Next.js app
+        run: npm run build
+
+      - name: Prepare Standalone Build
+        run: |
+          # Copy static directories to standalone folder to be served properly by Passenger
+          cp -r public .next/standalone/public
+          cp -r .next/static .next/standalone/.next/static
+
+          # Create tmp/restart.txt to trigger Phusion Passenger restart on next request
+          mkdir -p .next/standalone/tmp
+          touch .next/standalone/tmp/restart.txt
+
+      - name: Deploy to cPanel via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          # Define these secrets in your GitHub Repository -> Settings -> Secrets and variables -> Actions
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          # Path to deploy the standalone built application
+          local-dir: .next/standalone/
+          # Change this to the root path of the Node app on Namecheap related to the FTP user
+          # e.g., if you created the node app at /repositories/expinsoft, use /repositories/expinsoft/
+          server-dir: /public_html/expinsoft
+          # Avoid uploading git files that aren't necessary
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
