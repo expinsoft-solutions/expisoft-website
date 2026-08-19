@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ExpinSoft Website
 
-## Getting Started
+The marketing website for **ExpinSoft LLC** — company overview, services,
+portfolio, blog, and contact/estimate flows.
 
-First, run the development server:
+## What it does
+
+- Presents company services, portfolio case studies, and blog content
+- Lets visitors request a project estimate and contact the team
+  (`app/estimator`, `app/contact`, `app/actions/send-email.ts`)
+- Serves blog posts from Markdown content (`content/blog/`)
+
+## Tech stack
+
+- **Next.js** (App Router) + **TypeScript**
+- **Tailwind CSS**
+- Deployed automatically via **GitHub Actions** to Namecheap cPanel hosting
+  (`.github/workflows/deploy.yml`)
+
+## Getting started
 
 ```bash
+npm install
+cp .env.example .env   # fill in email/service credentials
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view it locally.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Accessibility
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Built with accessibility best practices in mind, targeting WCAG 2.1 AA.
 
-## Learn More
+## CI/CD
 
-To learn more about Next.js, take a look at the following resources:
+Pushes are built and deployed automatically via the GitHub Actions workflow
+in [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## License
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT — see [LICENSE](./LICENSE).
